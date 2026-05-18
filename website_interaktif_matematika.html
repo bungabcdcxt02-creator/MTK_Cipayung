@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Website Interaktif Matematika</title>
+<style>
+:root{
+  --bg1:#fdf9f0;
+  --bg2:#e8f4ff;
+  --primary:#2563eb;
+  --secondary:#7c3aed;
+  --accent:#f59e0b;
+  --good:#16a34a;
+  --bad:#dc2626;
+  --card:#ffffff;
+  --text:#1f2937;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at top left, #fff7cc 0%, transparent 30%),
+    radial-gradient(circle at top right, #dbeafe 0%, transparent 28%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+header{
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color:#fff;
+  padding:32px 18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+header .wrap{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+h1{margin:0;font-size:2rem}
+header p{margin:8px 0 0;opacity:.95}
+.badge{
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.28);
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:600;
+}
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+section{
+  background:rgba(255,255,255,.82);
+  backdrop-filter: blur(6px);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:22px;
+  padding:20px;
+  margin:18px 0;
+  box-shadow:0 14px 30px rgba(37,99,235,.08);
+}
+h2{
+  margin:0 0 14px;
+  color:#0f172a;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:14px;
+}
+.card{
+  background:linear-gradient(180deg,#fff, #f8fbff);
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  padding:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,.05);
+  transition:.25s ease;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(0,0,0,.08);
+}
+.card h3{
+  margin:0 0 8px;
+  color:var(--primary);
+}
+.toolbar{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:12px 0 4px;
+}
+.btn{
+  border:none;
+  padding:12px 16px;
+  border-radius:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.secondary{background:#e5e7eb;color:#111827}
+.btn.accent{background:var(--accent);color:#111827}
+.quiz{
+  display:grid;
+  gap:14px;
+}
+.q{
+  background:linear-gradient(180deg,#fff,#f9fbff);
+  border:2px solid #dbeafe;
+  border-radius:18px;
+  padding:16px;
+  position:relative;
+}
+.q.correct{border-color:rgba(22,163,74,.45);background:#f0fdf4}
+.q.wrong{border-color:rgba(220,38,38,.35);background:#fef2f2}
+.q h3{
+  margin:0 0 10px;
+  color:#0f172a;
+}
+.type-tag{
+  display:inline-block;
+  margin-bottom:10px;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:.85rem;
+  font-weight:700;
+  background:#eff6ff;
+  color:var(--primary);
+}
+.opt{
+  display:block;
+  margin:8px 0;
+  padding:10px 12px;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  cursor:pointer;
+  background:#fff;
+}
+.opt:hover{background:#f8fafc}
+.opt input{margin-right:8px}
+input[type="text"]{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid #cbd5e1;
+  font-size:1rem;
+}
+.answer{
+  display:none;
+  margin-top:10px;
+  padding:12px;
+  border-radius:12px;
+  background:#eff6ff;
+  border-left:5px solid var(--primary);
+}
+.score-box{
+  background:linear-gradient(135deg,#dbeafe,#fef3c7);
+  border-radius:18px;
+  padding:16px;
+  font-size:1.1rem;
+  font-weight:800;
+}
+.footer-note{
+  margin-top:10px;
+  font-size:.92rem;
+  color:#475569;
+}
+@media (max-width:640px){
+  h1{font-size:1.5rem}
+  header .wrap{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Belajar Matematika Seru ✨</h1>
+      <p>Website interaktif untuk materi dan latihan 30 soal sesuai kisi-kisi.</p>
+    </div>
+    <div class="badge">Kelas 5–6 SD</div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Materi Pembelajaran</h2>
+    <div class="grid" id="materials"></div>
+  </section>
+
+  <section>
+    <h2>Latihan Soal Interaktif</h2>
+    <div class="toolbar">
+      <button class="btn primary" onclick="checkAnswers()">Periksa Jawaban</button>
+      <button class="btn secondary" onclick="resetQuiz()">Reset</button>
+      <button class="btn accent" onclick="window.print()">Cetak</button>
+    </div>
+    <div class="quiz" id="quiz"></div>
+    <div id="score" class="score-box"></div>
+    <div class="footer-note">Skor dihitung otomatis dari jawaban benar sesuai bobot soal.</div>
+  </section>
+</main>
+
+<script>
+document.getElementById('materials').innerHTML = `
+<div class="card">
+<h3>KPK dan FPB</h3>
+<p>Menentukan kelipatan persekutuan terkecil dan faktor persekutuan terbesar dalam masalah sehari-hari.</p>
+</div>
+<div class="card">
+<h3>Pecahan</h3>
+<p>Operasi penjumlahan, pengurangan, perkalian, pembagian, dan konversi ke desimal.</p>
+</div>`;
+</script>
+</body>
+</html>
